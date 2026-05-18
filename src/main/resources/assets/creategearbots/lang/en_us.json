@@ -1,0 +1,13 @@
+{
+  "itemGroup.creategearbots": "Example Mod Tab",
+  "block.creategearbots.example_block": "Example Block",
+  "item.creategearbots.example_item": "Example Item",
+
+  "creategearbots.configuration.title": "Create: Gearbots Configs",
+  "creategearbots.configuration.section.creategearbots.common.toml": "Create: Gearbots Configs",
+  "creategearbots.configuration.section.creategearbots.common.toml.title": "Create: Gearbots Configs",
+  "creategearbots.configuration.items": "Item List",
+  "creategearbots.configuration.logDirtBlock": "Log Dirt Block",
+  "creategearbots.configuration.magicNumberIntroduction": "Magic Number Text",
+  "creategearbots.configuration.magicNumber": "Magic Number"
+}
