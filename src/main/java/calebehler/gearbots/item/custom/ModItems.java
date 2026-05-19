@@ -1,0 +1,16 @@
+package calebehler.gearbots.item.custom;
+
+import calebehler.gearbots.CreateGearbots;
+import calebehler.gearbots.entity.ModEntities;
+import net.minecraft.world.item.Item;
+import net.neoforged.neoforge.common.DeferredSpawnEggItem;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public class ModItems {
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(CreateGearbots.MODID);
+
+    public static final DeferredItem<Item> GEARBOT_SPAWN_EGG = ITEMS.register("gearbot_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.GEARBOT, 0xcc9104, 0x1a1a1b,
+                    new Item.Properties()));
+}

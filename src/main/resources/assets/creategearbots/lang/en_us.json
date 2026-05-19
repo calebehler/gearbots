@@ -1,7 +1,6 @@
 {
   "itemGroup.creategearbots": "Example Mod Tab",
-  "block.creategearbots.example_block": "Example Block",
-  "item.creategearbots.example_item": "Example Item",
+  "item.creategearbots.gearbot_spawn_egg": "Gearbot Spawn Egg",
 
   "creategearbots.configuration.title": "Create: Gearbots Configs",
   "creategearbots.configuration.section.creategearbots.common.toml": "Create: Gearbots Configs",
@@ -9,5 +8,6 @@
   "creategearbots.configuration.items": "Item List",
   "creategearbots.configuration.logDirtBlock": "Log Dirt Block",
   "creategearbots.configuration.magicNumberIntroduction": "Magic Number Text",
-  "creategearbots.configuration.magicNumber": "Magic Number"
+  "creategearbots.configuration.magicNumber": "Magic Number",
+  "entity.mccourse.gearbot":"Gearbot"
 }

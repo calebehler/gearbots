@@ -1,5 +1,10 @@
 package calebehler.gearbots;
 
+import calebehler.gearbots.entity.ModEntities;
+import calebehler.gearbots.entity.client.GearbotRenderer;
+import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -76,6 +81,8 @@ public class CreateGearbots {
         // Register the Deferred Register to the mod event bus so tabs get registered
         CREATIVE_MODE_TABS.register(modEventBus);
 
+        ModEntities.register(modEventBus);
+
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (CreateGearbots) to respond directly to events.
         // Do not add this line if there are no @SubscribeEvent-annotated functions in this class, like onServerStarting() below.
@@ -113,5 +120,13 @@ public class CreateGearbots {
     public void onServerStarting(ServerStartingEvent event) {
         // Do something when the server starts
         LOGGER.info("HELLO from server starting");
+    }
+
+    @EventBusSubscriber(modid = MODID)
+    public static class ClientModEvents {
+        @SubscribeEvent
+        public static void onClientSetup(FMLClientSetupEvent event){
+            EntityRenderers.register(ModEntities.GEARBOT.get(), GearbotRenderer::new);
+        }
     }
 }
