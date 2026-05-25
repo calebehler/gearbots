@@ -61,7 +61,7 @@ public class GearbotEntity extends Animal {
         if (this.idleAnimationTimeout <=0){
             this.idleAnimationTimeout = 40;
             this.idleAnimationState.start(this.tickCount);
-        } else{
+        } else {
             --this.idleAnimationTimeout;
         }
     }
