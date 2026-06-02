@@ -2,6 +2,7 @@ package calebehler.gearbots;
 
 import calebehler.gearbots.entity.ModEntities;
 import calebehler.gearbots.entity.client.GearbotRenderer;
+import calebehler.gearbots.entity.custom.GearbotEntity;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
@@ -81,7 +82,7 @@ public class CreateGearbots {
         // Register the Deferred Register to the mod event bus so tabs get registered
         CREATIVE_MODE_TABS.register(modEventBus);
 
-        ModEntities.register(modEventBus);
+        ModEntities.ENTITY_TYPES.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (CreateGearbots) to respond directly to events.
