@@ -4,6 +4,8 @@ import calebehler.gearbots.entity.ModEntities;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
@@ -19,11 +21,13 @@ import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.loot.LootTable;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import com.simibubi.create.content.equipment.wrench.WrenchItem;
 
 
 public class GearbotEntity extends Monster {
@@ -53,9 +57,9 @@ public class GearbotEntity extends Monster {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 10d)
                 .add(Attributes.MOVEMENT_SPEED, 0.25d)
-                .add(Attributes.FOLLOW_RANGE, 30d)
-                .add(Attributes.ARMOR, 4d)
-                .add(Attributes.ARMOR_TOUGHNESS, 1d);
+                .add(Attributes.FOLLOW_RANGE, 30d);
+                //.add(Attributes.ARMOR, 4d)
+                //.add(Attributes.ARMOR_TOUGHNESS, 1d);
     }
 
 
@@ -79,8 +83,11 @@ public class GearbotEntity extends Monster {
 
     //TODO: populateDefaultEquipmentSlots
 
-    //TODO: dropCustomDeathLoot
-
-
-
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        if(source.getWeaponItem() != null && source.getWeaponItem().getItem() instanceof WrenchItem){
+            amount *= 2f;
+        }
+        return super.hurt(source, amount);
+    }
 }
