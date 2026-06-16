@@ -15,6 +15,7 @@ import net.minecraft.world.entity.Entity;
 
 public class GearbotModel<T extends GearbotEntity> extends HierarchicalModel<T> {
     // This layer location should be baked with EntityRendererProvider.Context in the entity renderer and passed into this model's constructor
+    // Make sure the layer resource location is from namespaceandpath() instead of a new ResourceLocation
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(CreateGearbots.MODID, "gearbot"), "main");
     private final ModelPart head;
     private final ModelPart neck;
