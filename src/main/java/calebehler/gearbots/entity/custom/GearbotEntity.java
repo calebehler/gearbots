@@ -35,6 +35,9 @@ public class GearbotEntity extends Monster {
     public final AnimationState idleAnimationState = new AnimationState();
     private int idleAnimationTimeout = 0;
 
+    public final AnimationState attackAnimationState = new AnimationState();
+    private int attackAnimationTimeout = 0;
+
     public GearbotEntity(EntityType<? extends Monster> entityType, Level level){
         super(entityType, level);
     }

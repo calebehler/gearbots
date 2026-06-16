@@ -12,7 +12,7 @@ public class GearbotAnimations {
      * Made with Blockbench 5.1.4
      * Exported for Minecraft version 1.19 or later with Mojang mappings
      *
-     * @author Caleb Ehler
+     * @author Clebb
      */
     public static final AnimationDefinition ANIM_GEARBOT_IDLE = AnimationDefinition.Builder.withLength(2.0F).looping()
             .addAnimation("head", new AnimationChannel(AnimationChannel.Targets.ROTATION,

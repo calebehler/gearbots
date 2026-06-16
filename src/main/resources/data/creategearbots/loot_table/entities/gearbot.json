@@ -24,7 +24,18 @@
           "weight": 1,
           "quality": 1,
           "conditions": [
-
+            {
+              "condition": "minecraft:entity_properties",
+              "entity": "minecraft:last_damage_player",
+              "predicate": {
+                "type_specific": {
+                  "type": "minecraft:player",
+                  "advancements" : {
+                    "create:andesite_alloy": true
+                  }
+                }
+              }
+            }
           ],
           "functions": [
 
