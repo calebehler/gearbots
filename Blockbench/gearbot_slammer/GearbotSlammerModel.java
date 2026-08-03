@@ -7,7 +7,7 @@ public class new_slammer<T extends Entity> extends EntityModel<T> {
 	// This layer location should be baked with EntityRendererProvider.Context in the entity renderer and passed into this model's constructor
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("modid", "new_slammer"), "main");
 	private final ModelPart body;
-	private final ModelPart shaft;
+	private final ModelPart head;
 	private final ModelPart right_arm;
 	private final ModelPart right_upper_arm;
 	private final ModelPart right_forearm;
@@ -24,7 +24,7 @@ public class new_slammer<T extends Entity> extends EntityModel<T> {
 
 	public new_slammer(ModelPart root) {
 		this.body = root.getChild("body");
-		this.shaft = this.body.getChild("shaft");
+		this.head = this.body.getChild("head");
 		this.right_arm = this.body.getChild("right_arm");
 		this.right_upper_arm = this.right_arm.getChild("right_upper_arm");
 		this.right_forearm = this.right_upper_arm.getChild("right_forearm");
@@ -44,13 +44,12 @@ public class new_slammer<T extends Entity> extends EntityModel<T> {
 		MeshDefinition meshdefinition = new MeshDefinition();
 		PartDefinition partdefinition = meshdefinition.getRoot();
 
-		PartDefinition body = partdefinition.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 42).addBox(-5.995F, -17.9F, -5.3F, 12.0F, 12.0F, 12.0F, new CubeDeformation(0.0F))
-		.texOffs(64, 0).addBox(6.005F, -3.9F, -7.3F, 2.0F, 12.0F, 16.0F, new CubeDeformation(0.0F))
+		PartDefinition body = partdefinition.addOrReplaceChild("body", CubeListBuilder.create().texOffs(64, 0).addBox(6.005F, -3.9F, -7.3F, 2.0F, 12.0F, 16.0F, new CubeDeformation(0.0F))
 		.texOffs(0, 0).addBox(-7.995F, -5.9F, -7.3F, 16.0F, 2.0F, 16.0F, new CubeDeformation(0.0F))
 		.texOffs(0, 18).addBox(-5.995F, -3.9F, -6.3F, 12.0F, 10.0F, 14.0F, new CubeDeformation(0.0F))
 		.texOffs(48, 42).addBox(-7.995F, -3.9F, -7.3F, 2.0F, 12.0F, 16.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-0.705F, 2.9F, 0.0F, 0.0F, 1.5708F, 0.0F));
 
-		PartDefinition shaft = body.addOrReplaceChild("shaft", CubeListBuilder.create().texOffs(0, 66).addBox(-2.0F, -2.0F, -8.0F, 4.0F, 4.0F, 16.0F, new CubeDeformation(0.0F)), PartPose.offset(0.005F, 2.1F, 0.7F));
+		PartDefinition head = body.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 42).addBox(-5.0F, -12.0F, -6.0F, 12.0F, 12.0F, 12.0F, new CubeDeformation(0.0F)), PartPose.offset(-0.995F, -5.9F, 0.7F));
 
 		PartDefinition right_arm = body.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(52, 18).addBox(-1.5F, -1.55F, -1.5F, 3.0F, 3.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-0.045F, 2.1F, -11.8F, 3.1416F, 0.0F, 1.5708F));
 
