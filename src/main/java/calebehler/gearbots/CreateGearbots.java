@@ -2,7 +2,6 @@ package calebehler.gearbots;
 
 import calebehler.gearbots.entity.ModEntities;
 import calebehler.gearbots.entity.client.GearbotRenderer;
-import calebehler.gearbots.entity.custom.GearbotEntity;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.world.item.*;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -19,7 +18,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
-import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;

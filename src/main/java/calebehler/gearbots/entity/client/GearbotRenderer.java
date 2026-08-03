@@ -12,12 +12,12 @@ import org.jetbrains.annotations.NotNull;
 public class GearbotRenderer extends MobRenderer<GearbotEntity, GearbotModel<GearbotEntity>> {
 
     public GearbotRenderer(EntityRendererProvider.Context context) {
-        super(context, new GearbotModel<>(context.bakeLayer(GearbotModel.LAYER_LOCATION)), 0.25f);
+        super(context, new GearbotModel<>(context.bakeLayer(GearbotModel.LAYER_LOCATION)), 1f);
     }
 
     @Override
     public ResourceLocation getTextureLocation(GearbotEntity gearbotEntity) {
-        return ResourceLocation.fromNamespaceAndPath(CreateGearbots.MODID, "textures/entity/gearbot/gearbot.png");
+        return ResourceLocation.fromNamespaceAndPath(CreateGearbots.MODID, "textures/entity/gearbot/gearbot_standard_texture.png");
     }
 
     @Override
