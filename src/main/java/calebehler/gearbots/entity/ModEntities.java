@@ -17,7 +17,7 @@ public class ModEntities {
     public static final Supplier<EntityType<GearbotEntity>> GEARBOT =
             ENTITY_TYPES.register("gearbot",
                     () -> EntityType.Builder.of(GearbotEntity::new, MobCategory.MONSTER)
-                    .sized(1f, 1f).build("gearbot"));
+                    .sized(1f, 2.5f).build("gearbot"));
 
 
     public static void register(IEventBus eventBus) {

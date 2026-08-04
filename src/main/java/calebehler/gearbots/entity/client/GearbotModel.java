@@ -169,6 +169,8 @@ public class GearbotModel<T extends GearbotEntity> extends HierarchicalModel<T> 
 
         this.animateWalk(GearbotAnimations.ANIM_GEARBOT_WALK, limbSwing, limbSwingAmount, 2f, 2.5f);
         this.animate(entity.idleAnimationState, GearbotAnimations.ANIM_GEARBOT_IDLE, ageInTicks, 1f);
+        this.animate(entity.attackAnimationState, GearbotAnimations.ANIM_GEARBOT_MELEE, ageInTicks, 1f);
+
 
     }
 

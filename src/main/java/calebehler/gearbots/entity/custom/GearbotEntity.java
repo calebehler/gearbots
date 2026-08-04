@@ -1,15 +1,18 @@
 package calebehler.gearbots.entity.custom;
 
 import calebehler.gearbots.entity.ModEntities;
+import calebehler.gearbots.entity.ai.GearbotAttackGoal;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializer;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.AnimationState;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.*;
@@ -35,8 +38,11 @@ public class GearbotEntity extends Monster {
     public final AnimationState idleAnimationState = new AnimationState();
     private int idleAnimationTimeout = 0;
 
+    //Boolean that automatically syncs between client and server upon changing
+    private static final EntityDataAccessor<Boolean> ATTACKING = SynchedEntityData.defineId(GearbotEntity.class, EntityDataSerializers.BOOLEAN);
+
     public final AnimationState attackAnimationState = new AnimationState();
-    private int attackAnimationTimeout = 0;
+    public int attackAnimationTimeout = 0;
 
     public GearbotEntity(EntityType<? extends Monster> entityType, Level level){
         super(entityType, level);
@@ -45,7 +51,7 @@ public class GearbotEntity extends Monster {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(1, new MeleeAttackGoal(this, (double) 1.0F, false));
+        this.goalSelector.addGoal(1, new GearbotAttackGoal(this, 1.00, true));
         this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 1.0));
         this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 6.0F));
         this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
@@ -65,6 +71,23 @@ public class GearbotEntity extends Monster {
                 //.add(Attributes.ARMOR_TOUGHNESS, 1d);
     }
 
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(ATTACKING, false);
+    }
+
+    public void setAttacking(boolean attacking){
+        this.entityData.set(ATTACKING, attacking);
+    }
+    public boolean isAttacking(){
+        return this.entityData.get(ATTACKING);
+    }
+
+    @Override
+    public boolean isWithinMeleeAttackRange(LivingEntity entity) {
+        return super.isWithinMeleeAttackRange(entity);
+    }
 
     private void setupAnimationStates() {
         if (this.idleAnimationTimeout <=0){
@@ -72,6 +95,17 @@ public class GearbotEntity extends Monster {
             this.idleAnimationState.start(this.tickCount);
         } else {
             --this.idleAnimationTimeout;
+        }
+
+        if (this.isAttacking() && attackAnimationTimeout <= 0){
+            attackAnimationTimeout = 10;
+            attackAnimationState.start(this.tickCount);
+        } else {
+            --this.attackAnimationTimeout;
+        }
+
+        if(!this.isAttacking()) {
+            attackAnimationState.stop();
         }
     }
 
