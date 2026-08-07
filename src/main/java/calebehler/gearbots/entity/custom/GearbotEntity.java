@@ -66,7 +66,8 @@ public class GearbotEntity extends Monster {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 10d)
                 .add(Attributes.MOVEMENT_SPEED, 0.25d)
-                .add(Attributes.FOLLOW_RANGE, 30d);
+                .add(Attributes.FOLLOW_RANGE, 30d)
+                .add(Attributes.ENTITY_INTERACTION_RANGE, 5d);
                 //.add(Attributes.ARMOR, 4d)
                 //.add(Attributes.ARMOR_TOUGHNESS, 1d);
     }
@@ -98,7 +99,7 @@ public class GearbotEntity extends Monster {
         }
 
         if (this.isAttacking() && attackAnimationTimeout <= 0){
-            attackAnimationTimeout = 10;
+            attackAnimationTimeout = 40;
             attackAnimationState.start(this.tickCount);
         } else {
             --this.attackAnimationTimeout;

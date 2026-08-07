@@ -10,8 +10,8 @@ public class GearbotAttackGoal extends MeleeAttackGoal {
 
     private final GearbotEntity entity;
     //Length in ticks before the attack hits
-    private int attackDelay = 5;
-    private int ticksUntilNextAttack = 5;
+    private int attackDelay = 30;
+    private int ticksUntilNextAttack = 30;
     private boolean shouldCountTillNextAttack = false;
 
     public GearbotAttackGoal(PathfinderMob mob, double speedModifier, boolean followingTargetEvenIfNotSeen) {
@@ -22,8 +22,8 @@ public class GearbotAttackGoal extends MeleeAttackGoal {
     @Override
     public void start() {
         super.start();
-        attackDelay = 5;
-        ticksUntilNextAttack = 5;
+        attackDelay = 30;
+        ticksUntilNextAttack = 30;
     }
 
     @Override
