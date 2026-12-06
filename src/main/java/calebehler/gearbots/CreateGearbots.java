@@ -2,10 +2,13 @@ package calebehler.gearbots;
 
 import calebehler.gearbots.entity.ModEntities;
 import calebehler.gearbots.entity.client.GearbotRenderer;
+import calebehler.gearbots.item.custom.ModItems;
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.*;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -32,6 +35,9 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import static calebehler.gearbots.entity.ModEntities.GEARBOT;
+import static calebehler.gearbots.item.custom.ModItems.GEARBOT_SPAWN_EGG;
+
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
 @Mod(CreateGearbots.MODID)
 public class CreateGearbots {
@@ -51,6 +57,8 @@ public class CreateGearbots {
     // Creates a new BlockItem with the id "creategearbots:example_block", combining the namespace and path
     public static final DeferredItem<BlockItem> EXAMPLE_BLOCK_ITEM = ITEMS.registerSimpleBlockItem("example_block", EXAMPLE_BLOCK);
 
+
+
     // Creates a new food item with the id "creategearbots:example_id", nutrition 1 and saturation 2
     public static final DeferredItem<Item> EXAMPLE_ITEM = ITEMS.registerSimpleItem("example_item", new Item.Properties().food(new FoodProperties.Builder()
             .alwaysEdible().nutrition(1).saturationModifier(2f).build()));
@@ -61,7 +69,7 @@ public class CreateGearbots {
             .withTabsBefore(CreativeModeTabs.COMBAT)
             .icon(() -> EXAMPLE_ITEM.get().getDefaultInstance())
             .displayItems((parameters, output) -> {
-                output.accept(EXAMPLE_ITEM.get()); // Add the example item to the tab. For your own tabs, this method is preferred over the event
+                output.accept(GEARBOT_SPAWN_EGG.get()); // Add the example item to the tab. For your own tabs, this method is preferred over the event
             }).build());
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.
@@ -77,6 +85,8 @@ public class CreateGearbots {
         // Register the Deferred Register to the mod event bus so tabs get registered
         CREATIVE_MODE_TABS.register(modEventBus);
 
+        // Register our Mod Items and Entities
+        ModItems.register(modEventBus);
         ModEntities.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
