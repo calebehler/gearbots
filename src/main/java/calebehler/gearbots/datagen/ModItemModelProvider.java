@@ -5,6 +5,7 @@ import calebehler.gearbots.item.custom.ModItems;
 import com.simibubi.create.Create;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
+import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.model.generators.ItemModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
@@ -18,12 +19,8 @@ public class ModItemModelProvider extends ItemModelProvider {
 
     @Override
     protected void registerModels() {
-        withExistingParent(ModItems.GEARBOT_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
-    }
-
-    private ItemModelBuilder handheldItem(DeferredItem<?> item) {
-        return withExistingParent(item.getId().getPath(),
-            ResourceLocation.parse("item/handheld")).texture("layer0",
-            ResourceLocation.fromNamespaceAndPath(CreateGearbots.MODID, "item/" + item.getId().getPath()));
+        //withExistingParent(ModItems.GEARBOT_SPAWN_EGG, mcLoc())
+        spawnEggItem(ModItems.GEARBOT_SPAWN_EGG.getId());
+        basicItem(ModItems.GEARBOT_TEST_ITEM.getId());
     }
 }
