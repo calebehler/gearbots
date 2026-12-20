@@ -163,9 +163,13 @@ public class GearbotModel<T extends GearbotEntity> extends HierarchicalModel<T> 
 	public void setupAnim(GearbotEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
 		//Resets each part to its base position, otherwise subsequent animations would become additive
 		this.root().getAllParts().forEach(ModelPart::resetPose);
+
 		this.applyHeadRotation(netHeadYaw, headPitch);
 
+		float wheelRotSpeed = 0.6f;
 		this.animateWalk(GearbotAnimations.ANIM_GEARBOT_WALK, limbSwing, limbSwingAmount, 2f, 2.5f);
+		this.wheel.xRot = limbSwing * wheelRotSpeed;
+
 		this.animate(entity.idleAnimationState, GearbotAnimations.ANIM_GEARBOT_IDLE, ageInTicks, 1f);
 		this.animate(entity.attackAnimationState, GearbotAnimations.ANIM_GEARBOT_MELEE, ageInTicks, 1f);
 
