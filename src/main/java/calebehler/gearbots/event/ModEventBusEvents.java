@@ -5,6 +5,7 @@ import calebehler.gearbots.datagen.ModItemModelProvider;
 import calebehler.gearbots.entity.ModEntities;
 import calebehler.gearbots.entity.client.GearbotModel;
 import calebehler.gearbots.entity.custom.GearbotEntity;
+import calebehler.gearbots.entity.custom.SpikedCogwheelEntity;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;

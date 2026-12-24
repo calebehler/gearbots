@@ -17,6 +17,10 @@ public class ModItems {
             () -> new DeferredSpawnEggItem(ModEntities.GEARBOT, 0xcc9104, 0x1a1a1b,
                     new Item.Properties()));
 
+    public static final DeferredItem<Item> SPIKED_COGWHEEL = ITEMS.register("spiked_cogwheel",
+            () -> new SpikedCogwheelItem(new Item.Properties()));
+
+
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);
     }

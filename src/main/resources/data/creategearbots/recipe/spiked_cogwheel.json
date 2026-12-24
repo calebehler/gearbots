@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "X": {
+      "item": "create:cogwheel"
+    },
+    "O": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "pattern": [
+    " O ",
+    "OXO",
+    " O "
+  ],
+  "result": {
+    "count": 4,
+    "id": "creategearbots:spiked_cogwheel"
+  }
+}

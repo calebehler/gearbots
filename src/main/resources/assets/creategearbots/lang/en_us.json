@@ -1,6 +1,7 @@
 {
   "itemGroup.creategearbots": "Example Mod Tab",
   "item.creategearbots.gearbot_spawn_egg": "Gearbot Spawn Egg",
+  "item.creategearbots.spiked_cogwheel": "Spiked Cogwheel",
 
   "creategearbots.configuration.title": "Create: Gearbots Configs",
   "creategearbots.configuration.section.creategearbots.common.toml": "Create: Gearbots Configs",
