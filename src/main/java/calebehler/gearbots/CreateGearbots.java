@@ -2,7 +2,9 @@ package calebehler.gearbots;
 
 import calebehler.gearbots.component.ModDataComponents;
 import calebehler.gearbots.entity.ModEntities;
+import calebehler.gearbots.entity.client.AbstractGearbotRenderer;
 import calebehler.gearbots.entity.client.GearbotRenderer;
+import calebehler.gearbots.entity.client.SpikedCogwheelRenderer;
 import calebehler.gearbots.item.custom.ModItems;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
@@ -33,8 +35,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-import static calebehler.gearbots.item.custom.ModItems.GEARBOT_SPAWN_EGG;
-import static calebehler.gearbots.item.custom.ModItems.SPIKED_COGWHEEL;
+import static calebehler.gearbots.item.custom.ModItems.*;
 
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
 @Mod(CreateGearbots.MODID)
@@ -110,6 +111,7 @@ public class CreateGearbots {
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
             event.accept(GEARBOT_SPAWN_EGG);
+            event.accept(GEARBOT_THROWER_SPAWN_EGG);
             event.accept(SPIKED_COGWHEEL);
         }
     }
@@ -126,8 +128,8 @@ public class CreateGearbots {
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event){
             EntityRenderers.register(ModEntities.GEARBOT.get(), GearbotRenderer::new);
-            EntityRenderers.register(ModEntities.SPIKED_COGWHEEL.get(), ThrownItemRenderer::new);
-
+            EntityRenderers.register(ModEntities.GEARBOT_THROWER.get(), AbstractGearbotRenderer::new);
+            EntityRenderers.register(ModEntities.SPIKED_COGWHEEL.get(), SpikedCogwheelRenderer::new);
         }
     }
 }

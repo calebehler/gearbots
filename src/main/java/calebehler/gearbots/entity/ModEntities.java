@@ -1,7 +1,9 @@
 package calebehler.gearbots.entity;
 
 import calebehler.gearbots.CreateGearbots;
+import calebehler.gearbots.entity.ai.GearbotRangedAttackGoal;
 import calebehler.gearbots.entity.custom.GearbotEntity;
+import calebehler.gearbots.entity.custom.GearbotThrowerEntity;
 import calebehler.gearbots.entity.custom.SpikedCogwheelEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -20,6 +22,11 @@ public class ModEntities {
             ENTITY_TYPES.register("gearbot",
                     () -> EntityType.Builder.of(GearbotEntity::new, MobCategory.MONSTER)
                     .sized(1f, 2.5f).build("gearbot"));
+
+    public static final Supplier<EntityType<GearbotThrowerEntity>> GEARBOT_THROWER =
+            ENTITY_TYPES.register("gearbot_thrower",
+                    () -> EntityType.Builder.of(GearbotThrowerEntity::new, MobCategory.MONSTER)
+                            .sized(1f, 2.5f).build("gearbot_thrower"));
 
     //NOTE that we need to specify the Entity type in the Builder.of() method here
     public static final Supplier<EntityType<SpikedCogwheelEntity>> SPIKED_COGWHEEL =

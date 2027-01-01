@@ -32,17 +32,20 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import com.simibubi.create.content.equipment.wrench.WrenchItem;
 
+import static calebehler.gearbots.entity.custom.AbstractGearbotEntity.ATTACKING;
+
 
 public class GearbotEntity extends Monster {
     //TODO: add animationStates & timeouts for each animation
     public final AnimationState idleAnimationState = new AnimationState();
     private int idleAnimationTimeout = 0;
 
-    //Boolean that automatically syncs between client and server upon changing
-    private static final EntityDataAccessor<Boolean> ATTACKING = SynchedEntityData.defineId(GearbotEntity.class, EntityDataSerializers.BOOLEAN);
-
     public final AnimationState attackAnimationState = new AnimationState();
     public int attackAnimationTimeout = 0;
+
+    //Boolean that automatically syncs between client and server upon changing
+    protected static final EntityDataAccessor<Boolean> ATTACKING = SynchedEntityData.defineId(GearbotEntity.class, EntityDataSerializers.BOOLEAN);
+
 
     public GearbotEntity(EntityType<? extends Monster> entityType, Level level){
         super(entityType, level);

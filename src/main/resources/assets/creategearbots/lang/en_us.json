@@ -2,6 +2,7 @@
   "itemGroup.creategearbots": "Example Mod Tab",
   "item.creategearbots.gearbot_spawn_egg": "Gearbot Spawn Egg",
   "item.creategearbots.spiked_cogwheel": "Spiked Cogwheel",
+  "item.creategearbots.gearbot_thrower_spawn_egg": "Gearbot Thrower Spawn Egg",
 
   "creategearbots.configuration.title": "Create: Gearbots Configs",
   "creategearbots.configuration.section.creategearbots.common.toml": "Create: Gearbots Configs",
@@ -10,5 +11,6 @@
   "creategearbots.configuration.logDirtBlock": "Log Dirt Block",
   "creategearbots.configuration.magicNumberIntroduction": "Magic Number Text",
   "creategearbots.configuration.magicNumber": "Magic Number",
-  "entity.mccourse.gearbot":"Gearbot"
+  "entity.mccourse.gearbot": "Gearbot",
+  "entity.mccourse.gearbot_thrower": "Gearbot Thrower"
 }
