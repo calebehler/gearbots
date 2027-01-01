@@ -85,13 +85,13 @@ public class GearbotThrowerEntity extends AbstractGearbotEntity implements Range
         this.setAttacking(true);
         Vec3 vec3 = target.getDeltaMovement();
         double d0 = target.getX() + vec3.x - this.getX();
-        double d1 = target.getEyeY() - this.getEyeY();
+        double d1 = this.getEyeY() - target.getEyeY() - 1;
         double d2 = target.getZ() + vec3.z - this.getZ();
         double d3 = Math.sqrt(d0 * d0 + d2 * d2);
 
         SpikedCogwheelEntity spikedCogwheelEntity = new SpikedCogwheelEntity(this.level(), this);
         spikedCogwheelEntity.setXRot(spikedCogwheelEntity.getXRot() - -20.0F);
-        spikedCogwheelEntity.shoot(d0, d1 + d3 * 0.2, d2, 1.0F, 4.0F);
+        spikedCogwheelEntity.shoot(d0, d1 + d3 * 0.2, d2, 1.0F, 2.0F);
         if (!this.isSilent()) {
             this.level().playSound((Player) null, this.getX(), this.getY(), this.getZ(), SoundEvents.EGG_THROW, this.getSoundSource(), 1.0F, 0.8F + this.random.nextFloat() * 0.4F);
         }
