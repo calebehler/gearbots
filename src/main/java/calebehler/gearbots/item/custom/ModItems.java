@@ -24,6 +24,10 @@ public class ModItems {
     public static final DeferredItem<Item> SPIKED_COGWHEEL = ITEMS.register("spiked_cogwheel",
             () -> new SpikedCogwheelItem(new Item.Properties()));
 
+    public static final DeferredItem<Item> GOBLIN_MECHANIC_SPAWN_EGG = ITEMS.register("goblin_mechanic_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.GOBLIN_MECHANIC, 0x34712e, 0x41250e,
+                    new Item.Properties()));
+
 
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);

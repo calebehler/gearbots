@@ -11,6 +11,7 @@
   "creategearbots.configuration.logDirtBlock": "Log Dirt Block",
   "creategearbots.configuration.magicNumberIntroduction": "Magic Number Text",
   "creategearbots.configuration.magicNumber": "Magic Number",
-  "entity.mccourse.gearbot": "Gearbot",
-  "entity.mccourse.gearbot_thrower": "Gearbot Thrower"
+  "entity.creategearbots.gearbot": "Gearbot",
+  "entity.creategearbots.gearbot_thrower": "Gearbot Thrower",
+  "entity.creategearbots.goblin_mechanic": "Goblin Mechanic"
 }

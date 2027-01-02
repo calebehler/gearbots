@@ -4,6 +4,7 @@ import calebehler.gearbots.component.ModDataComponents;
 import calebehler.gearbots.entity.ModEntities;
 import calebehler.gearbots.entity.client.AbstractGearbotRenderer;
 import calebehler.gearbots.entity.client.GearbotRenderer;
+import calebehler.gearbots.entity.client.GoblinMechanicRenderer;
 import calebehler.gearbots.entity.client.SpikedCogwheelRenderer;
 import calebehler.gearbots.item.custom.ModItems;
 import net.minecraft.client.renderer.entity.EntityRenderers;
@@ -61,6 +62,10 @@ public class CreateGearbots {
             .icon(() -> GEARBOT_SPAWN_EGG.get().getDefaultInstance())
             .displayItems((parameters, output) -> {
                 output.accept(GEARBOT_SPAWN_EGG.get()); // Add the example item to the tab. For your own tabs, this method is preferred over the event
+                output.accept(GEARBOT_THROWER_SPAWN_EGG.get());
+                output.accept(GOBLIN_MECHANIC_SPAWN_EGG.get());
+                output.accept(SPIKED_COGWHEEL.get());
+
             }).build());
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.
@@ -109,10 +114,14 @@ public class CreateGearbots {
 
     // Add the example block item to the building blocks tab
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
+        if (event.getTabKey() == EXAMPLE_TAB.getKey()) {
+            //TODO remove
+            /*
             event.accept(GEARBOT_SPAWN_EGG);
             event.accept(GEARBOT_THROWER_SPAWN_EGG);
+            event.accept(GOBLIN_MECHANIC_SPAWN_EGG);
             event.accept(SPIKED_COGWHEEL);
+            */
         }
     }
 
@@ -130,6 +139,7 @@ public class CreateGearbots {
             EntityRenderers.register(ModEntities.GEARBOT.get(), GearbotRenderer::new);
             EntityRenderers.register(ModEntities.GEARBOT_THROWER.get(), AbstractGearbotRenderer::new);
             EntityRenderers.register(ModEntities.SPIKED_COGWHEEL.get(), SpikedCogwheelRenderer::new);
+            EntityRenderers.register(ModEntities.GOBLIN_MECHANIC.get(), GoblinMechanicRenderer::new);
         }
     }
 }

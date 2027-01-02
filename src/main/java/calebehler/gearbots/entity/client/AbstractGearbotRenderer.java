@@ -2,7 +2,6 @@ package calebehler.gearbots.entity.client;
 
 import calebehler.gearbots.CreateGearbots;
 import calebehler.gearbots.entity.custom.AbstractGearbotEntity;
-import calebehler.gearbots.entity.custom.GearbotEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;

@@ -22,6 +22,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         //withExistingParent(ModItems.GEARBOT_SPAWN_EGG, mcLoc())
         spawnEggItem(ModItems.GEARBOT_SPAWN_EGG.getId());
         spawnEggItem(ModItems.GEARBOT_THROWER_SPAWN_EGG.getId());
+        spawnEggItem(ModItems.GOBLIN_MECHANIC_SPAWN_EGG.getId());
         simpleBlockItem(ModItems.SPIKED_COGWHEEL.getId());
 
     }

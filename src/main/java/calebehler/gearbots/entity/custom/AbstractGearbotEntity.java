@@ -53,6 +53,7 @@ public abstract class AbstractGearbotEntity extends Monster {
     @Override
     protected abstract void registerGoals();
 
+    //TODO remove
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 10d)
@@ -86,10 +87,6 @@ public abstract class AbstractGearbotEntity extends Monster {
     @Override
     public void tick(){
         super.tick();
-        if (this.level().isClientSide()) {
-            this.setupAnimationStates();
-
-        }
     }
 
     //TODO: populateDefaultEquipmentSlots

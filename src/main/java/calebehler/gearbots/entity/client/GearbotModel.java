@@ -1,7 +1,7 @@
 package calebehler.gearbots.entity.client;
 
 import calebehler.gearbots.CreateGearbots;
-import calebehler.gearbots.entity.custom.GearbotEntity;
+import calebehler.gearbots.entity.custom.GearbotStandard;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.HierarchicalModel;
@@ -11,9 +11,8 @@ import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.Entity;
 
-public class GearbotModel<T extends GearbotEntity> extends HierarchicalModel<T> {
+public class GearbotModel<T extends GearbotStandard> extends HierarchicalModel<T> {
 	// This layer location should be baked with EntityRendererProvider.Context in the entity renderer and passed into this model's constructor
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(CreateGearbots.MODID, "gearbot_standard"), "main");
 
@@ -160,7 +159,7 @@ public class GearbotModel<T extends GearbotEntity> extends HierarchicalModel<T> 
 
 
 	@Override
-	public void setupAnim(GearbotEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+	public void setupAnim(GearbotStandard entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
 		//Resets each part to its base position, otherwise subsequent animations would become additive
 		this.root().getAllParts().forEach(ModelPart::resetPose);
 

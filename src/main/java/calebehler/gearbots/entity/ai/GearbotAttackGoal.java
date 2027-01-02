@@ -1,14 +1,13 @@
 package calebehler.gearbots.entity.ai;
 
-import calebehler.gearbots.entity.custom.GearbotEntity;
-import net.minecraft.world.InteractionHand;
+import calebehler.gearbots.entity.custom.GearbotStandard;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 
 public class GearbotAttackGoal extends MeleeAttackGoal {
 
-    private final GearbotEntity entity;
+    private final GearbotStandard entity;
     //Length in ticks before the attack hits
     private int attackDelay = 30;
     private int ticksUntilNextAttack = 30;
@@ -16,7 +15,7 @@ public class GearbotAttackGoal extends MeleeAttackGoal {
 
     public GearbotAttackGoal(PathfinderMob mob, double speedModifier, boolean followingTargetEvenIfNotSeen) {
         super(mob, speedModifier, followingTargetEvenIfNotSeen);
-        entity = ((GearbotEntity) mob);
+        entity = ((GearbotStandard) mob);
     }
 
     @Override

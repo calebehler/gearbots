@@ -1,13 +1,7 @@
 package calebehler.gearbots.entity.custom;
 
-import calebehler.gearbots.entity.ai.GearbotAttackGoal;
 import calebehler.gearbots.entity.ai.GearbotRangedAttackGoal;
-import calebehler.gearbots.item.custom.SpikedCogwheelItem;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -21,16 +15,12 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.raid.Raider;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import calebehler.gearbots.entity.custom.SpikedCogwheelEntity;
 
-import java.util.function.Predicate;
+public class GearbotThrower extends AbstractGearbotEntity implements RangedAttackMob {
 
-public class GearbotThrowerEntity extends AbstractGearbotEntity implements RangedAttackMob {
-
-    public GearbotThrowerEntity(EntityType<? extends AbstractGearbotEntity> entityType, Level level){
+    public GearbotThrower(EntityType<? extends AbstractGearbotEntity> entityType, Level level){
         super(entityType, level);
     }
 
